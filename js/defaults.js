@@ -9,7 +9,7 @@
   'use strict';
   const SW = (window.SW = window.SW || {});
 
-  SW.VERSION = '1.0.0';
+  SW.VERSION = '1.1.0';
 
   /** Tipografías disponibles (cargadas desde Google Fonts en index.html). */
   SW.FONTS = {
@@ -27,9 +27,16 @@
     { ref: 'asset:assets/products/descuento-20.svg', name: '20% OFF' },
     { ref: 'asset:assets/products/stickers.svg', name: 'Stickers' },
     { ref: 'asset:assets/products/gira-otra-vez.svg', name: 'Gira otra vez' },
-    { ref: 'asset:assets/characters/gummi.svg', name: 'Gummi' },
-    { ref: 'asset:assets/characters/chilli.svg', name: 'Chilli' },
-    { ref: 'asset:assets/characters/sour.svg', name: 'Sour' },
+    // Personajes oficiales de Spicy's
+    { ref: 'asset:assets/characters/gummi.png', name: 'Gummi' },
+    { ref: 'asset:assets/characters/gummi-sentada.png', name: 'Gummi sentada' },
+    { ref: 'asset:assets/characters/gummi-sentada-2.png', name: 'Gummi sentada 2' },
+    { ref: 'asset:assets/characters/chilli.png', name: 'Chilli sentado' },
+    { ref: 'asset:assets/characters/chilli-sentado.png', name: 'Chilli sentado 2' },
+    { ref: 'asset:assets/characters/sour.png', name: 'Sour' },
+    { ref: 'asset:assets/characters/sour-2.png', name: 'Sour 2' },
+    { ref: 'asset:assets/characters/spark.png', name: 'Spark' },
+    { ref: 'asset:assets/characters/love-is-spice.png', name: 'Love is spice' },
   ];
 
   const prize = (id, name, image, color, weight, extra) =>
@@ -65,9 +72,10 @@
       welcomeText: 'Toca la pantalla para jugar',
       showCharacters: true,
       characters: {
-        gummi: 'asset:assets/characters/gummi.svg',
-        chilli: 'asset:assets/characters/chilli.svg',
-        sour: 'asset:assets/characters/sour.svg',
+        gummi: 'asset:assets/characters/gummi.png',
+        chilli: 'asset:assets/characters/chilli.png',
+        sour: 'asset:assets/characters/sour.png',
+        spark: 'asset:assets/characters/spark.png',
       },
     },
     colors: {

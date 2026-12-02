@@ -39,6 +39,10 @@
 
   /* ---------------- Normalización ---------------- */
 
+  /** v1.0 usaba personajes provisionales en SVG; v1.1 usa los oficiales en PNG. */
+  const migrateRef = (ref) =>
+    typeof ref === 'string' ? ref.replace(/^asset:assets\/characters\/(gummi|chilli|sour)\.svg$/, 'asset:assets/characters/$1.png') : ref;
+
   function normalizePrize(p) {
     const o = Object.assign(
       { id: '', name: 'Premio', image: '', color: '#FFC72C', textColor: '', weight: 1, active: true, stock: null, imgScale: 1, imgX: 0, imgY: 0, winTitle: '¡GANASTE!' },
@@ -47,6 +51,7 @@
     o.id = typeof o.id === 'string' && /^[\w-]{1,40}$/.test(o.id) ? o.id : SW.uid('p');
     o.name = String(o.name ?? '').slice(0, 48);
     o.winTitle = String(o.winTitle ?? '').slice(0, 24);
+    o.image = migrateRef(o.image);
     o.image = isSafeRef(o.image) ? o.image : '';
     o.weight = Math.max(0, Math.min(100000, Number(o.weight) || 0));
     o.stock = o.stock === null || o.stock === '' || o.stock === undefined ? null : Math.max(0, Math.floor(Number(o.stock) || 0));
@@ -84,8 +89,12 @@
     if (Number.isNaN(cfg.sound.volume)) cfg.sound.volume = 0.7;
     cfg.ui.idleSeconds = Math.round(SW.clamp(Number(cfg.ui.idleSeconds) || 0, 0, 3600));
     if (!/^\d{4,8}$/.test(String(cfg.admin.pin))) cfg.admin.pin = base.admin.pin;
-    for (const k of ['logo']) if (!isSafeRef(cfg.brand[k])) cfg.brand[k] = '';
-    for (const k of Object.keys(base.brand.characters)) if (!isSafeRef(cfg.brand.characters[k])) cfg.brand.characters[k] = '';
+    cfg.brand.logo = migrateRef(cfg.brand.logo);
+    if (!isSafeRef(cfg.brand.logo)) cfg.brand.logo = '';
+    for (const k of Object.keys(base.brand.characters)) {
+      cfg.brand.characters[k] = migrateRef(cfg.brand.characters[k]);
+      if (!isSafeRef(cfg.brand.characters[k])) cfg.brand.characters[k] = '';
+    }
     for (const k of ['wordmark', 'title', 'subtitle', 'invite', 'welcomeTitle', 'welcomeText'])
       cfg.brand[k] = String(cfg.brand[k] ?? '').slice(0, 140);
     cfg.version = 1;

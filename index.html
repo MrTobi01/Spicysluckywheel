@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Spicy's Lucky Wheel</title>
   <meta name="description" content="Ruleta de premios interactiva de Spicy's, gomitas enchiladas de Cartagena.">
-  <link rel="icon" href="assets/characters/chilli.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bungee&family=Lilita+One&family=Rubik+Mono+One&family=Titan+One&family=Nunito:wght@500;700;900&family=Rubik:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=1.1.0">
 </head>
 <body>
   <!-- Iconos -->
@@ -54,9 +54,10 @@
       <p class="subtitle" id="subtitle"></p>
       <p class="invite" id="invite"></p>
       <div class="characters" data-characters aria-hidden="true">
-        <img class="char char-sour" data-char="sour" src="assets/characters/sour.svg" alt="">
-        <img class="char char-gummi" data-char="gummi" src="assets/characters/gummi.svg" alt="">
-        <img class="char char-chilli" data-char="chilli" src="assets/characters/chilli.svg" alt="">
+        <img class="char char-sour" data-char="sour" src="assets/characters/sour.png" alt="">
+        <img class="char char-gummi" data-char="gummi" src="assets/characters/gummi.png" alt="">
+        <img class="char char-chilli" data-char="chilli" src="assets/characters/chilli.png" alt="">
+        <img class="char char-spark" data-char="spark" src="assets/characters/spark.png" alt="">
       </div>
     </section>
 
@@ -115,9 +116,10 @@
       <div class="logo-slot logo-slot--big" data-logo></div>
       <h2 class="welcome-title" id="welcomeTitle"></h2>
       <div class="welcome-chars" data-characters aria-hidden="true">
-        <img class="char" data-char="sour" src="assets/characters/sour.svg" alt="">
-        <img class="char char-big" data-char="gummi" src="assets/characters/gummi.svg" alt="">
-        <img class="char" data-char="chilli" src="assets/characters/chilli.svg" alt="">
+        <img class="char" data-char="sour" src="assets/characters/sour.png" alt="">
+        <img class="char char-big" data-char="gummi" src="assets/characters/gummi.png" alt="">
+        <img class="char" data-char="chilli" src="assets/characters/chilli.png" alt="">
+        <img class="char" data-char="spark" src="assets/characters/spark.png" alt="">
       </div>
       <button class="btn btn-mega" id="welcomeStart" type="button">¡A JUGAR!</button>
       <p class="welcome-text" id="welcomeText"></p>
@@ -228,6 +230,9 @@
           </div>
           <div class="img-field img-field--stack" data-image="brand.characters.sour" data-empty="Oculto">
             <div class="img-thumb"></div><div class="img-field-body"><strong>Sour</strong><div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div></div>
+          </div>
+          <div class="img-field img-field--stack" data-image="brand.characters.spark" data-empty="Oculto">
+            <div class="img-thumb"></div><div class="img-field-body"><strong>Spark</strong><div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div></div>
           </div>
         </div>
 
@@ -383,11 +388,11 @@
 
   <noscript><p class="noscript">Esta experiencia necesita JavaScript activado.</p></noscript>
 
-  <script src="js/defaults.js?v=1.0.0"></script>
-  <script src="js/storage.js?v=1.0.0"></script>
-  <script src="js/wheel.js?v=1.0.0"></script>
-  <script src="js/animation.js?v=1.0.0"></script>
-  <script src="js/admin.js?v=1.0.0"></script>
-  <script src="js/app.js?v=1.0.0"></script>
+  <script src="js/defaults.js?v=1.1.0"></script>
+  <script src="js/storage.js?v=1.1.0"></script>
+  <script src="js/wheel.js?v=1.1.0"></script>
+  <script src="js/animation.js?v=1.1.0"></script>
+  <script src="js/admin.js?v=1.1.0"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

@@ -102,7 +102,7 @@ git clone https://github.com/TU-USUARIO/spicys-lucky-wheel.git
   - En **Texto, imagen y encuadre** ajusta el tamaño y la posición de la imagen dentro del segmento, el color del texto y el mensaje al ganar (por ejemplo «¡CASI!» para «Gira otra vez»).
   - El interruptor activa o desactiva el premio. Las flechas cambian el orden en la ruleta.
 - Los cambios se ven **en vivo** en la ruleta y se guardan solos. El botón **Guardar** fuerza el guardado.
-- Para el logotipo y los personajes (Gummi, Chilli y Sour), ve a **Apariencia**.
+- Para el logotipo y los personajes (Gummi, Chilli, Sour y Spark), ve a **Apariencia**.
 - Sin un logotipo cargado se muestra un **logotipo tipográfico** editable. Sube el logotipo oficial desde **Apariencia → Logotipo**.
 - Los colores predeterminados son una propuesta. Configura los **colores oficiales de la marca** en **Apariencia → Colores**. El botón «Aplicar colores de marca a los segmentos» los aplica a toda la ruleta.
 
@@ -149,18 +149,18 @@ spicys-lucky-wheel/
 │   └── app.js            Orquestación: giro, celebración, bienvenida, historial y PIN
 └── assets/
     ├── logo/             Pon aquí el logotipo oficial si quieres versionarlo (ver LEEME.txt)
-    ├── characters/       gummi.svg, chilli.svg, sour.svg (ilustraciones originales provisionales)
+    ├── characters/       Personajes oficiales: Gummi, Chilli, Sour, Spark y variantes (PNG optimizados)
     └── products/         Ilustraciones provisionales de productos y descuentos
 ```
 
-Las ilustraciones incluidas son **originales y provisionales**. Reemplázalas por las fotos y personajes oficiales de Spicy's desde el panel o desde la carpeta `assets/`.
+Los personajes de `assets/characters/` son los **oficiales de Spicy's**. Las ilustraciones de productos en `assets/products/` son **provisionales**: reemplázalas por fotos reales desde el panel o desde esa carpeta.
 
 ## Notas técnicas
 
 - **Exactitud del resultado:** primero se elige el premio con un sorteo ponderado (`crypto.getRandomValues`). Después se calcula la rotación final exacta para que ese segmento quede bajo el puntero, en una posición aleatoria lejos de los bordes. Al terminar, el premio mostrado se **lee de la geometría final**, de modo que la pantalla nunca muestra un premio distinto del que señala el puntero.
 - **Rendimiento:** la cara de la ruleta se dibuja una sola vez en un canvas de caché y en cada cuadro solo se rota. Las imágenes de la lluvia se convierten antes en sprites pequeños, la densidad de píxeles se limita y el bucle de la ruleta se pausa mientras se ve la bienvenida.
 - **SVG seguro:** a los SVG cargados se les eliminan `<script>`, `foreignObject`, atributos `on*`, enlaces externos y `@import` antes de guardarlos.
-- **Caché:** los archivos CSS y JS llevan `?v=1.0.0`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
+- **Caché:** los archivos CSS y JS llevan `?v=1.1.0`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
 
 ### Pruebas desde la consola del navegador
 

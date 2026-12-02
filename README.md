@@ -149,6 +149,7 @@ spicys-lucky-wheel/
 │   └── app.js            Orquestación: giro, celebración, bienvenida, historial y PIN
 └── assets/
     ├── logo/             Pon aquí el logotipo oficial si quieres versionarlo (ver LEEME.txt)
+    ├── brand/            Logo e imágenes oficiales de premios usadas por la configuración predeterminada
     ├── characters/       Personajes oficiales: Gummi, Chilli, Sour, Spark y variantes (PNG optimizados)
     └── products/         Ilustraciones provisionales de productos y descuentos
 ```
@@ -160,7 +161,7 @@ Los personajes de `assets/characters/` son los **oficiales de Spicy's**. Las ilu
 - **Exactitud del resultado:** primero se elige el premio con un sorteo ponderado (`crypto.getRandomValues`). Después se calcula la rotación final exacta para que ese segmento quede bajo el puntero, en una posición aleatoria lejos de los bordes. Al terminar, el premio mostrado se **lee de la geometría final**, de modo que la pantalla nunca muestra un premio distinto del que señala el puntero.
 - **Rendimiento:** la cara de la ruleta se dibuja una sola vez en un canvas de caché y en cada cuadro solo se rota. Las imágenes de la lluvia se convierten antes en sprites pequeños, la densidad de píxeles se limita y el bucle de la ruleta se pausa mientras se ve la bienvenida.
 - **SVG seguro:** a los SVG cargados se les eliminan `<script>`, `foreignObject`, atributos `on*`, enlaces externos y `@import` antes de guardarlos.
-- **Caché:** los archivos CSS y JS llevan `?v=1.1.0`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
+- **Caché:** los archivos CSS y JS llevan `?v=1.2.0`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
 
 ### Pruebas desde la consola del navegador
 
@@ -172,3 +173,9 @@ SW.debug.verifyGeometry()    // verifica que el segmento calculado coincida con 
 ## Compatibilidad
 
 Probado en Chrome de escritorio (1280×800), tableta horizontal (1024×768), tableta vertical (768×1024) y móvil (375×812). Usa funciones modernas de CSS (container queries, `color-mix`), compatibles con Chrome 111 o superior, Edge, y Safari 16.4 o superior.
+
+## Cambiar la configuración predeterminada
+
+La configuración predeterminada (la que ve cualquier dispositivo nuevo) vive en `js/defaults.js` → `SW.DEFAULT_CONFIG`, y sus imágenes en `assets/brand/`.
+Para publicar una nueva: configúrala en el panel, exporta el JSON y pide que se convierta en predeterminada (o edita `defaults.js`).
+Al cambiarla, sube `SW.PRESET_REV` en `defaults.js`: los dispositivos que tenían guardada una configuración anterior adoptarán la nueva automáticamente (las estadísticas se conservan).

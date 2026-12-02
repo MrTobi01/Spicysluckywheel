@@ -9,7 +9,14 @@
   'use strict';
   const SW = (window.SW = window.SW || {});
 
-  SW.VERSION = '1.1.1';
+  SW.VERSION = '1.2.0';
+
+  /**
+   * Revisión de la configuración predeterminada. Al subirla, los dispositivos con una
+   * configuración guardada de una revisión anterior adoptan la nueva predeterminada
+   * (las estadísticas se conservan).
+   */
+  SW.PRESET_REV = 2;
 
   /** Tipografías disponibles (cargadas desde Google Fonts en index.html). */
   SW.FONTS = {
@@ -19,6 +26,20 @@
 
   /** Imágenes incluidas en el repositorio (rutas relativas, funcionan en GitHub Pages). */
   SW.BUILTIN_IMAGES = [
+    // Imágenes de marca (configuración oficial del stand)
+    { ref: "asset:assets/brand/spark-y-sparkies.webp", name: "Spark y sparkies" },
+    { ref: "asset:assets/brand/bono-de-6k.png", name: "bono de 6k" },
+    { ref: "asset:assets/brand/recurso-249.png", name: "Recurso 249" },
+    { ref: "asset:assets/brand/ast-sparkies-bolsa.png", name: "Ast Sparkies bolsa" },
+    { ref: "asset:assets/brand/chileta.png", name: "Chileta" },
+    { ref: "asset:assets/brand/logo-spicys.webp", name: "Logo spicys" },
+    { ref: "asset:assets/brand/spark.webp", name: "Spark" },
+    { ref: "asset:assets/brand/gummi-sentada.webp", name: "Gummi sentada" },
+    { ref: "asset:assets/brand/sour.webp", name: "Sour" },
+    { ref: "asset:assets/brand/chillli-sentado.webp", name: "Chillli sentado" },
+    { ref: "asset:assets/brand/gummi.webp", name: "Gummi" },
+    { ref: "asset:assets/brand/recurso-269.webp", name: "Recurso 269" },
+    // Ilustraciones provisionales
     { ref: 'asset:assets/products/bolsa-gomitas.svg', name: 'Bolsa de gomitas' },
     { ref: 'asset:assets/products/mini-bolsa.svg', name: 'Mini bolsa' },
     { ref: 'asset:assets/products/sour-pack.svg', name: 'Sour pack' },
@@ -39,89 +60,252 @@
     { ref: 'asset:assets/characters/love-is-spice.png', name: 'Love is spice' },
   ];
 
-  const prize = (id, name, image, color, weight, extra) =>
-    Object.assign(
-      {
-        id,
-        name,
-        image,
-        color,
-        textColor: '', // '' = contraste automático
-        weight,
-        active: true,
-        stock: null, // null = ilimitado
-        imgScale: 1,
-        imgX: 0,
-        imgY: 0,
-        winTitle: '¡GANASTE!',
-      },
-      extra || {}
-    );
-
-  const A = 'asset:assets/products/';
-
+  /** Configuración oficial del stand (exportada desde el panel el 2026-12-01). */
   SW.DEFAULT_CONFIG = {
-    version: 1,
-    brand: {
-      logo: '', // '' = logotipo tipográfico
-      wordmark: "Spicy's",
-      title: '¡GIRA Y GANA!',
-      subtitle: "Spicy's Lucky Wheel",
-      invite: 'Dulce, ácido o enchilado: toca GIRAR y descubre tu premio.',
-      welcomeTitle: '¿TE LE MIDES AL PICANTE?',
-      welcomeText: 'Toca la pantalla para jugar',
-      showCharacters: true,
-      characters: {
-        gummi: 'asset:assets/characters/gummi.png',
-        chilli: 'asset:assets/characters/chilli.png',
-        sour: 'asset:assets/characters/sour.png',
-        spark: 'asset:assets/characters/spark.png',
+    "version": 1,
+    "brand": {
+      "logo": "asset:assets/brand/logo-spicys.webp",
+      "wordmark": "Spicy's",
+      "title": "¡GIRA Y GANA!",
+      "subtitle": "Spicy's rueda de la fortuna",
+      "invite": "Toca GIRAR y descubre tu premio.",
+      "welcomeTitle": "¿LIST@ PARA PROBAR SUERTE?",
+      "welcomeText": "Toca la pantalla para jugar",
+      "showCharacters": true,
+      "characters": {
+        "gummi": "asset:assets/brand/gummi-sentada.webp",
+        "chilli": "asset:assets/brand/spark.webp",
+        "sour": "asset:assets/brand/sour.webp",
+        "spark": "asset:assets/characters/spark.png"
+      }
+    },
+    "colors": {
+      "background": "#ba1a1a",
+      "primary": "#ba1a1a",
+      "secondary": "#ffffff",
+      "accent": "#FF4F9A",
+      "ink": "#2A1033",
+      "surface": "#FFFAF2",
+      "rim": "#E8262D",
+      "pointer": "#fdd5e8",
+      "bulbs": "#FFF4B8"
+    },
+    "fonts": {
+      "display": "Titan One",
+      "body": "Space Grotesk"
+    },
+    "wheel": {
+      "size": 111,
+      "spinDuration": 6,
+      "turns": 6,
+      "minSegments": 6,
+      "showImages": true,
+      "showLabels": true,
+      "idleDrift": true
+    },
+    "celebration": {
+      "rainIntensity": 10,
+      "duration": 5,
+      "confetti": true
+    },
+    "sound": {
+      "enabled": true,
+      "volume": 0.7
+    },
+    "ui": {
+      "welcome": true,
+      "showHistory": true,
+      "showCounter": true,
+      "idleSeconds": 90
+    },
+    "admin": {
+      "pin": "1234"
+    },
+    "prizes": [
+      {
+        "id": "p-bolsa",
+        "name": "Chileta",
+        "image": "asset:assets/brand/chileta.png",
+        "color": "#fadeea",
+        "textColor": "",
+        "weight": 20,
+        "active": true,
+        "stock": 13,
+        "imgScale": 1.5,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
       },
-    },
-    colors: {
-      background: '#FFF1DC',
-      primary: '#E8262D',
-      secondary: '#FFC72C',
-      accent: '#FF4F9A',
-      ink: '#2A1033',
-      surface: '#FFFAF2',
-      rim: '#E8262D',
-      pointer: '#FFC72C',
-      bulbs: '#FFF4B8',
-    },
-    fonts: { display: 'Bowlby One', body: 'Rubik' },
-    wheel: {
-      size: 100, // % del espacio disponible
-      spinDuration: 6, // segundos
-      turns: 6, // vueltas completas mínimas
-      minSegments: 6, // repite premios si hay pocos
-      showImages: true,
-      showLabels: true,
-      idleDrift: true, // la ruleta rota lento en reposo
-    },
-    celebration: {
-      rainIntensity: 6, // 1–10
-      duration: 4.5, // segundos de lluvia
-      confetti: true,
-    },
-    sound: { enabled: true, volume: 0.7 },
-    ui: {
-      welcome: true,
-      showHistory: true,
-      showCounter: true,
-      idleSeconds: 90, // 0 = nunca volver solo a la bienvenida
-    },
-    admin: { pin: '1234' },
-    prizes: [
-      prize('p-bolsa', "Bolsa Spicy's", A + 'bolsa-gomitas.svg', '#E8262D', 10),
-      prize('p-mini', 'Mini Spicy’s', A + 'mini-bolsa.svg', '#FFC72C', 22),
-      prize('p-10', '10% OFF', A + 'descuento-10.svg', '#FF4F9A', 18),
-      prize('p-sour', 'Sour Pack', A + 'sour-pack.svg', '#9BD43A', 10),
-      prize('p-stickers', 'Stickers', A + 'stickers.svg', '#1FB5A8', 16),
-      prize('p-20', '20% OFF', A + 'descuento-20.svg', '#FF8A1F', 8),
-      prize('p-combo', 'Combo Picante', A + 'combo.svg', '#7A2BD1', 4),
-      prize('p-otra', '¡Gira otra vez!', A + 'gira-otra-vez.svg', '#FFF1DC', 12, { winTitle: '¡CASI!' }),
+      {
+        "id": "p-mini",
+        "name": "Sparkies",
+        "image": "asset:assets/brand/spark-y-sparkies.webp",
+        "color": "#ba1a1a",
+        "textColor": "",
+        "weight": 12,
+        "active": true,
+        "stock": null,
+        "imgScale": 1.6,
+        "imgX": -0.18,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-10",
+        "name": "10% OFF",
+        "image": "asset:assets/products/descuento-10.svg",
+        "color": "#ba1a1a",
+        "textColor": "",
+        "weight": 4,
+        "active": true,
+        "stock": null,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-sour",
+        "name": "Mix spicys",
+        "image": "asset:assets/brand/logo-spicys.webp",
+        "color": "#fadeea",
+        "textColor": "",
+        "weight": 3,
+        "active": true,
+        "stock": 2,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-stickers",
+        "name": "6k EN TU PROXIMA COMPRA",
+        "image": "asset:assets/brand/bono-de-6k.png",
+        "color": "#ba1a1a",
+        "textColor": "",
+        "weight": 0.5,
+        "active": true,
+        "stock": 2,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-khtaoj8ela",
+        "name": "¡GRACIAS POR INTENTAR! ",
+        "image": "asset:assets/brand/gummi-sentada.webp",
+        "color": "#E8262D",
+        "textColor": "",
+        "weight": 52,
+        "active": true,
+        "stock": null,
+        "imgScale": 1.3,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "Será en otra ocasión..."
+      },
+      {
+        "id": "p-20",
+        "name": "10% OFF",
+        "image": "asset:assets/products/descuento-10.svg",
+        "color": "#FF8A1F",
+        "textColor": "",
+        "weight": 8,
+        "active": true,
+        "stock": 5,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-vo7bhk48zd",
+        "name": "¡GRACIAS POR INTENTAR!",
+        "image": "asset:assets/brand/chillli-sentado.webp",
+        "color": "#E8262D",
+        "textColor": "",
+        "weight": 50,
+        "active": true,
+        "stock": null,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "Será en otra ocasión..."
+      },
+      {
+        "id": "p-combo",
+        "name": "¡COMBO LOVE IS SPICE!",
+        "image": "asset:assets/brand/recurso-249.png",
+        "color": "#fbe5ee",
+        "textColor": "",
+        "weight": 3,
+        "active": true,
+        "stock": 4,
+        "imgScale": 1.7,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡FELICIDADES!"
+      },
+      {
+        "id": "p-hu8qkba1bn",
+        "name": "Chileta",
+        "image": "asset:assets/brand/chileta.png",
+        "color": "#fadeea",
+        "textColor": "",
+        "weight": 20,
+        "active": true,
+        "stock": 7,
+        "imgScale": 1.5,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-1xpl0055z9",
+        "name": "¡GRACIAS POR INTENTAR!",
+        "image": "asset:assets/brand/gummi-sentada.webp",
+        "color": "#E8262D",
+        "textColor": "",
+        "weight": 52,
+        "active": true,
+        "stock": null,
+        "imgScale": 0.85,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "Será en otra ocasión..."
+      },
+      {
+        "id": "p-72x2d574vj",
+        "name": "6k EN TU PROXIMA COMPRA (copia)",
+        "image": "asset:assets/brand/bono-de-6k.png",
+        "color": "#ba1a1a",
+        "textColor": "",
+        "weight": 0.3,
+        "active": true,
+        "stock": 2,
+        "imgScale": 1,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡GANASTE!"
+      },
+      {
+        "id": "p-otra",
+        "name": "¡Gira otra vez!",
+        "image": "asset:assets/products/gira-otra-vez.svg",
+        "color": "#FFF1DC",
+        "textColor": "",
+        "weight": 35,
+        "active": true,
+        "stock": null,
+        "imgScale": 0.75,
+        "imgX": 0,
+        "imgY": 0,
+        "winTitle": "¡CASI!"
+      }
     ],
+    "presetRev": 2
   };
 
   /* ---------------- Utilidades compartidas ---------------- */

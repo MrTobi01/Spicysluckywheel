@@ -98,6 +98,7 @@
     for (const k of ['wordmark', 'title', 'subtitle', 'invite', 'welcomeTitle', 'welcomeText'])
       cfg.brand[k] = String(cfg.brand[k] ?? '').slice(0, 140);
     cfg.version = 1;
+    cfg.presetRev = SW.PRESET_REV;
     return cfg;
   }
 
@@ -135,7 +136,17 @@
     }
   }
 
-  const loadConfig = () => normalizeConfig(readLS(CONFIG_KEY));
+  function loadConfig() {
+    let raw = readLS(CONFIG_KEY);
+    // Configuración guardada de una predeterminada anterior → usar la nueva oficial.
+    if (raw && (Number(raw.presetRev) || 0) < SW.PRESET_REV) {
+      console.info('[storage] Nueva configuración predeterminada (rev ' + SW.PRESET_REV + '): se reemplaza la guardada.');
+      raw = null;
+    }
+    const cfg = normalizeConfig(raw);
+    if (!raw) saveConfig(cfg);
+    return cfg;
+  }
   const saveConfig = (cfg) => writeLS(CONFIG_KEY, cfg);
   function resetConfig() {
     try { localStorage.removeItem(CONFIG_KEY); } catch (e) { /* ignore */ }

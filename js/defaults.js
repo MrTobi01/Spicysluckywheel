@@ -9,7 +9,7 @@
   'use strict';
   const SW = (window.SW = window.SW || {});
 
-  SW.VERSION = '1.1.0';
+  SW.VERSION = '1.1.1';
 
   /** Tipografías disponibles (cargadas desde Google Fonts en index.html). */
   SW.FONTS = {

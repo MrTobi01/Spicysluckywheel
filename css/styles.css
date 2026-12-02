@@ -6,6 +6,7 @@
    ========================================================================= */
 
 :root {
+  color-scheme: only light;
   --c-background: #FFF1DC;
   --c-primary: #E8262D;
   --c-secondary: #FFC72C;

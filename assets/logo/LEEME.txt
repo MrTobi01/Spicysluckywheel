@@ -1,0 +1,2 @@
+Coloca aquí el logotipo oficial (PNG/SVG) si quieres versionarlo en el repositorio.
+Luego selecciónalo en Admin → Apariencia → Logotipo → «Usar un archivo del repositorio (ruta)», p. ej. assets/logo/spicys.png

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E8262D">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Spicy's Lucky Wheel</title>
+  <meta name="description" content="Ruleta de premios interactiva de Spicy's, gomitas enchiladas de Cartagena.">
+  <link rel="icon" href="assets/characters/chilli.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bungee&family=Lilita+One&family=Rubik+Mono+One&family=Titan+One&family=Nunito:wght@500;700;900&family=Rubik:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=1.0.0">
+</head>
+<body>
+  <!-- Iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.2 2"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+      <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m17 9-5 6M12 9l5 6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= MODO PÚBLICO ================= -->
+  <main class="stage" id="stage">
+    <div class="stage-deco" aria-hidden="true">
+      <svg class="deco deco-star d1" viewBox="0 0 100 100"><polygon points="50,4 61,36 96,37 68,58 78,92 50,72 22,92 32,58 4,37 39,36"/></svg>
+      <svg class="deco deco-star d2" viewBox="0 0 100 100"><polygon points="50,4 61,36 96,37 68,58 78,92 50,72 22,92 32,58 4,37 39,36"/></svg>
+      <svg class="deco deco-spark d3" viewBox="0 0 40 40"><path d="M20 0l5 15 15 5-15 5-5 15-5-15L0 20l15-5z"/></svg>
+      <svg class="deco deco-spark d4" viewBox="0 0 40 40"><path d="M20 0l5 15 15 5-15 5-5 15-5-15L0 20l15-5z"/></svg>
+      <svg class="deco deco-squiggle d5" viewBox="0 0 120 30"><path d="M4 20c12-16 22-16 30 0s20 16 30 0 20-16 30 0 14 10 22 0"/></svg>
+      <svg class="deco deco-dots d6" viewBox="0 0 60 60"><circle cx="10" cy="10" r="5"/><circle cx="30" cy="10" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="10" cy="30" r="5"/><circle cx="30" cy="30" r="5"/><circle cx="50" cy="30" r="5"/><circle cx="10" cy="50" r="5"/><circle cx="30" cy="50" r="5"/><circle cx="50" cy="50" r="5"/></svg>
+    </div>
+
+    <div class="stage-grid">
+    <section class="brand" aria-label="Spicy's">
+      <div class="logo-slot" data-logo></div>
+      <h1 class="title" id="title">¡GIRA Y GANA!</h1>
+      <p class="subtitle" id="subtitle"></p>
+      <p class="invite" id="invite"></p>
+      <div class="characters" data-characters aria-hidden="true">
+        <img class="char char-sour" data-char="sour" src="assets/characters/sour.svg" alt="">
+        <img class="char char-gummi" data-char="gummi" src="assets/characters/gummi.svg" alt="">
+        <img class="char char-chilli" data-char="chilli" src="assets/characters/chilli.svg" alt="">
+      </div>
+    </section>
+
+    <section class="wheel-zone" aria-label="Ruleta de premios">
+      <div class="wheel-wrap" id="wheelWrap">
+        <canvas id="wheelCanvas" role="img" aria-label="Ruleta de premios"></canvas>
+        <div class="pointer" id="pointer" aria-hidden="true">
+          <svg viewBox="0 0 100 132">
+            <path class="pointer-shadow" d="M50 126 L20 60 A33 33 0 1 1 80 60 Z" transform="translate(6 6)"/>
+            <path class="pointer-body" d="M50 126 L20 60 A33 33 0 1 1 80 60 Z"/>
+            <circle class="pointer-cap" cx="50" cy="46" r="15"/>
+            <circle class="pointer-shine" cx="44" cy="40" r="5"/>
+          </svg>
+        </div>
+        <button class="spin-btn" id="spinBtn" type="button">
+          <span class="spin-btn-label">GIRAR</span>
+        </button>
+      </div>
+      <p class="spin-hint" id="spinHint">Toca <b>GIRAR</b> o desliza la ruleta</p>
+    </section>
+    </div>
+  </main>
+
+  <nav class="toolbar" aria-label="Controles">
+    <span class="counter-chip" id="counterChip" title="Giros realizados"><b id="counterValue">0</b> giros</span>
+    <button class="icon-btn" id="btnHistory" type="button" aria-label="Historial de premios" title="Historial"><svg class="i"><use href="#i-history"/></svg></button>
+    <button class="icon-btn" id="btnSound" type="button" aria-label="Silenciar" title="Sonido" aria-pressed="true"><svg class="i"><use href="#i-sound"/></svg></button>
+    <button class="icon-btn" id="btnFullscreen" type="button" aria-label="Pantalla completa" title="Pantalla completa"><svg class="i"><use href="#i-expand"/></svg></button>
+    <button class="icon-btn" id="btnHome" type="button" aria-label="Volver al inicio" title="Inicio"><svg class="i"><use href="#i-home"/></svg></button>
+  </nav>
+
+  <button class="gear-btn" id="btnGear" type="button" aria-label="Configuración (requiere PIN)" title="Configuración"><svg class="i"><use href="#i-gear"/></svg></button>
+
+  <!-- Historial público -->
+  <aside class="drawer history" id="historyPanel" hidden aria-label="Historial de premios">
+    <header class="drawer-head">
+      <h2>Historial</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar historial"><svg class="i"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="drawer-body">
+      <div class="stat-tiles">
+        <div class="stat-tile"><b id="histSpins">0</b><span>giros totales</span></div>
+        <div class="stat-tile"><b id="histLast">—</b><span>último premio</span></div>
+      </div>
+      <h3>¿Qué ha salido?</h3>
+      <ul class="count-list" id="histCounts"></ul>
+      <h3>Últimos resultados</h3>
+      <ol class="hist-list" id="histList"></ol>
+    </div>
+  </aside>
+
+  <!-- Bienvenida -->
+  <div class="welcome" id="welcome" hidden>
+    <div class="welcome-rays" aria-hidden="true"></div>
+    <div class="welcome-inner">
+      <div class="logo-slot logo-slot--big" data-logo></div>
+      <h2 class="welcome-title" id="welcomeTitle"></h2>
+      <div class="welcome-chars" data-characters aria-hidden="true">
+        <img class="char" data-char="sour" src="assets/characters/sour.svg" alt="">
+        <img class="char char-big" data-char="gummi" src="assets/characters/gummi.svg" alt="">
+        <img class="char" data-char="chilli" src="assets/characters/chilli.svg" alt="">
+      </div>
+      <button class="btn btn-mega" id="welcomeStart" type="button">¡A JUGAR!</button>
+      <p class="welcome-text" id="welcomeText"></p>
+    </div>
+  </div>
+
+  <!-- Celebración -->
+  <div class="celebration" id="celebration" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winName">
+    <div class="celebration-backdrop"></div>
+    <div class="celebration-flash" aria-hidden="true"></div>
+    <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+    <div class="win-card">
+      <div class="win-title" id="winTitle">¡GANASTE!</div>
+      <div class="win-stage">
+        <svg class="win-burst" viewBox="0 0 200 200" aria-hidden="true"><polygon points="100,8 114,29.4 135.2,15 140,40.1 165.1,34.9 159.9,60 185,64.8 170.6,86 192,100 170.6,114 185,135.2 159.9,140 165.1,165.1 140,159.9 135.2,185 114,170.6 100,192 86,170.6 64.8,185 60,159.9 34.9,165.1 40.1,140 15,135.2 29.4,114 8,100 29.4,86 15,64.8 40.1,60 34.9,34.9 60,40.1 64.8,15 86,29.4"/></svg>
+        <img class="win-img" id="winImg" src="assets/products/bolsa-gomitas.svg" alt="">
+        <div class="win-fallback" id="winFallback" hidden>★</div>
+      </div>
+      <p class="win-label">Tu premio es</p>
+      <h3 class="win-name" id="winName"></h3>
+      <div class="win-actions">
+        <button class="btn btn-primary btn-lg" id="winAgain" type="button">¡GIRAR OTRA VEZ!</button>
+        <button class="btn btn-ghost btn-lg" id="winClose" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN -->
+  <div class="modal" id="pinModal" hidden role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-card pin-card">
+      <h2 id="pinTitle">Acceso de administración</h2>
+      <p class="muted">Ingresa el PIN para configurar la ruleta</p>
+      <div class="pin-dots" id="pinDots" aria-live="polite"></div>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="back" aria-label="Borrar"><svg class="i"><use href="#i-backspace"/></svg></button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="ok" class="pin-ok">OK</button>
+      </div>
+      <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+    </div>
+  </div>
+
+  <!-- ================= ADMINISTRACIÓN ================= -->
+  <aside class="admin" id="admin" hidden aria-label="Panel de administración">
+    <header class="admin-head">
+      <h2>Panel de administración</h2>
+      <div class="admin-head-actions">
+        <span class="save-state" id="saveState">Guardado</span>
+        <button class="btn btn-small btn-primary" id="adminSave" type="button">Guardar</button>
+        <button class="btn btn-small btn-ink" id="adminClose" type="button">Salir</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" role="tablist">
+      <button role="tab" type="button" data-tab="prizes" aria-selected="true">Premios</button>
+      <button role="tab" type="button" data-tab="look">Apariencia</button>
+      <button role="tab" type="button" data-tab="spin">Giro y fiesta</button>
+      <button role="tab" type="button" data-tab="images">Imágenes</button>
+      <button role="tab" type="button" data-tab="stats">Estadísticas</button>
+      <button role="tab" type="button" data-tab="data">Datos</button>
+    </nav>
+
+    <div class="admin-body">
+      <!-- PREMIOS -->
+      <section class="admin-panel" data-panel="prizes">
+        <div class="panel-intro">
+          <p>Los <b>pesos</b> son relativos: un premio con peso 20 sale el doble que uno con peso 10. Solo cuentan los premios activos, con nombre, peso mayor que 0 y cantidad disponible.</p>
+        </div>
+        <div class="prob-box">
+          <div class="prob-head"><h3>Probabilidades</h3><span id="probTotal" class="muted"></span></div>
+          <div class="prob-bar" id="probBar"></div>
+          <ul class="prob-legend" id="probLegend"></ul>
+          <p class="warn" id="probWarn" hidden>No hay premios activos válidos: la ruleta no se puede girar.</p>
+        </div>
+        <div class="prize-list" id="prizeList"></div>
+        <button class="btn btn-add" id="addPrize" type="button"><svg class="i"><use href="#i-plus"/></svg> Agregar premio</button>
+      </section>
+
+      <!-- APARIENCIA -->
+      <section class="admin-panel" data-panel="look" hidden>
+        <h3>Identidad</h3>
+        <div class="img-field" data-image="brand.logo" data-empty="Logotipo tipográfico">
+          <div class="img-thumb"></div>
+          <div class="img-field-body">
+            <strong>Logotipo</strong>
+            <small>Sin imagen se usa el logotipo tipográfico de abajo.</small>
+            <div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div>
+          </div>
+        </div>
+        <label class="field"><span>Logotipo tipográfico</span><input type="text" data-bind="brand.wordmark" maxlength="24"></label>
+        <label class="field"><span>Título principal</span><input type="text" data-bind="brand.title" maxlength="40"></label>
+        <label class="field"><span>Subtítulo</span><input type="text" data-bind="brand.subtitle" maxlength="60"></label>
+        <label class="field"><span>Mensaje de invitación</span><textarea data-bind="brand.invite" maxlength="140" rows="2"></textarea></label>
+        <label class="field"><span>Bienvenida: título</span><input type="text" data-bind="brand.welcomeTitle" maxlength="60"></label>
+        <label class="field"><span>Bienvenida: texto</span><input type="text" data-bind="brand.welcomeText" maxlength="80"></label>
+
+        <h3>Personajes</h3>
+        <label class="switch"><input type="checkbox" data-bind="brand.showCharacters"><span class="switch-ui"></span><span>Mostrar personajes</span></label>
+        <div class="img-grid-3">
+          <div class="img-field img-field--stack" data-image="brand.characters.gummi" data-empty="Oculto">
+            <div class="img-thumb"></div><div class="img-field-body"><strong>Gummi</strong><div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div></div>
+          </div>
+          <div class="img-field img-field--stack" data-image="brand.characters.chilli" data-empty="Oculto">
+            <div class="img-thumb"></div><div class="img-field-body"><strong>Chilli</strong><div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div></div>
+          </div>
+          <div class="img-field img-field--stack" data-image="brand.characters.sour" data-empty="Oculto">
+            <div class="img-thumb"></div><div class="img-field-body"><strong>Sour</strong><div class="row"><button class="btn btn-small" type="button" data-act="pick">Cambiar</button><button class="btn btn-small btn-ghost" type="button" data-act="clear">Quitar</button></div></div>
+          </div>
+        </div>
+
+        <h3>Colores</h3>
+        <p class="muted small">Configura aquí los colores oficiales de la marca.</p>
+        <div class="color-grid">
+          <label class="color-field"><input type="color" data-bind="colors.primary"><span>Principal</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.secondary"><span>Secundario</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.accent"><span>Acento</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.background"><span>Fondo</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.ink"><span>Contornos / texto</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.surface"><span>Tarjetas</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.rim"><span>Aro de la ruleta</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.pointer"><span>Puntero</span></label>
+          <label class="color-field"><input type="color" data-bind="colors.bulbs"><span>Bombillos</span></label>
+        </div>
+        <button class="btn btn-small btn-ghost" id="applyPalette" type="button">Aplicar colores de marca a los segmentos</button>
+
+        <h3>Tipografías</h3>
+        <div class="row">
+          <label class="field grow"><span>Títulos</span><select data-bind="fonts.display" id="fontDisplay"></select></label>
+          <label class="field grow"><span>Textos</span><select data-bind="fonts.body" id="fontBody"></select></label>
+        </div>
+
+        <h3>Ruleta</h3>
+        <label class="range"><span>Tamaño de la ruleta <output data-out="wheel.size" data-unit="%"></output></span><input type="range" min="60" max="115" step="1" data-bind="wheel.size"></label>
+        <label class="range"><span>Segmentos mínimos (repite premios si hay pocos) <output data-out="wheel.minSegments"></output></span><input type="range" min="1" max="16" step="1" data-bind="wheel.minSegments"></label>
+        <label class="switch"><input type="checkbox" data-bind="wheel.showImages"><span class="switch-ui"></span><span>Mostrar imágenes en los segmentos</span></label>
+        <label class="switch"><input type="checkbox" data-bind="wheel.showLabels"><span class="switch-ui"></span><span>Mostrar nombres en los segmentos</span></label>
+        <label class="switch"><input type="checkbox" data-bind="wheel.idleDrift"><span class="switch-ui"></span><span>Rotación lenta en reposo</span></label>
+      </section>
+
+      <!-- GIRO Y FIESTA -->
+      <section class="admin-panel" data-panel="spin" hidden>
+        <h3>Giro</h3>
+        <label class="range"><span>Duración del giro <output data-out="wheel.spinDuration" data-unit=" s"></output></span><input type="range" min="3" max="12" step="0.5" data-bind="wheel.spinDuration"></label>
+        <label class="range"><span>Vueltas completas <output data-out="wheel.turns"></output></span><input type="range" min="3" max="14" step="1" data-bind="wheel.turns"></label>
+
+        <h3>Celebración</h3>
+        <label class="range"><span>Intensidad de la lluvia de productos <output data-out="celebration.rainIntensity"></output></span><input type="range" min="1" max="10" step="1" data-bind="celebration.rainIntensity"></label>
+        <label class="range"><span>Duración de la celebración <output data-out="celebration.duration" data-unit=" s"></output></span><input type="range" min="2" max="8" step="0.5" data-bind="celebration.duration"></label>
+        <label class="switch"><input type="checkbox" data-bind="celebration.confetti"><span class="switch-ui"></span><span>Confeti y estrellas</span></label>
+        <button class="btn btn-small" id="testCelebration" type="button">Probar celebración</button>
+
+        <h3>Sonido</h3>
+        <label class="switch"><input type="checkbox" data-bind="sound.enabled"><span class="switch-ui"></span><span>Efectos de sonido</span></label>
+        <label class="range"><span>Volumen <output data-out="sound.volume" data-scale="100" data-unit="%"></output></span><input type="range" min="0" max="1" step="0.05" data-bind="sound.volume"></label>
+
+        <h3>Modo público</h3>
+        <label class="switch"><input type="checkbox" data-bind="ui.welcome"><span class="switch-ui"></span><span>Pantalla de bienvenida</span></label>
+        <label class="range"><span>Volver a la bienvenida tras inactividad <output data-out="ui.idleSeconds" data-unit=" s" data-zero="Nunca"></output></span><input type="range" min="0" max="600" step="15" data-bind="ui.idleSeconds"></label>
+        <label class="switch"><input type="checkbox" data-bind="ui.showHistory"><span class="switch-ui"></span><span>Mostrar botón de historial al público</span></label>
+        <label class="switch"><input type="checkbox" data-bind="ui.showCounter"><span class="switch-ui"></span><span>Mostrar contador de giros al público</span></label>
+      </section>
+
+      <!-- IMÁGENES -->
+      <section class="admin-panel" data-panel="images" hidden>
+        <div class="panel-intro">
+          <p>Las imágenes se guardan en este navegador (IndexedDB). Formatos: PNG, JPG, WEBP y SVG (los SVG se limpian de scripts). Se pueden usar en premios, logotipo y personajes. <b>Reemplazar</b> actualiza todos los lugares donde se usa la imagen.</p>
+        </div>
+        <label class="btn btn-add file-btn"><svg class="i"><use href="#i-plus"/></svg> Cargar imágenes<input type="file" id="libUpload" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" multiple></label>
+        <div class="lib-grid" id="libGrid"></div>
+        <p class="muted small" id="libEmpty">Aún no has cargado imágenes en este dispositivo.</p>
+      </section>
+
+      <!-- ESTADÍSTICAS -->
+      <section class="admin-panel" data-panel="stats" hidden>
+        <div class="stat-tiles">
+          <div class="stat-tile"><b id="stSpins">0</b><span>giros totales</span></div>
+          <div class="stat-tile"><b id="stToday">0</b><span>giros hoy</span></div>
+          <div class="stat-tile"><b id="stLast">—</b><span>último resultado</span></div>
+        </div>
+        <h3>Premios entregados</h3>
+        <ul class="count-list" id="stCounts"></ul>
+        <h3>Registro (más reciente primero)</h3>
+        <div class="table-wrap"><table class="hist-table"><thead><tr><th>#</th><th>Fecha</th><th>Hora</th><th>Premio</th></tr></thead><tbody id="stTable"></tbody></table></div>
+        <p class="muted small" id="stMore"></p>
+        <div class="row">
+          <button class="btn btn-small" id="exportCSV" type="button">Exportar CSV</button>
+          <button class="btn btn-small btn-danger" id="resetStats" type="button">Reiniciar estadísticas</button>
+        </div>
+      </section>
+
+      <!-- DATOS -->
+      <section class="admin-panel" data-panel="data" hidden>
+        <div class="notice">
+          <strong>Importante:</strong> la configuración y las imágenes cargadas se guardan solo en <b>este navegador y este dispositivo</b>. No se sincronizan entre dispositivos ni se suben al repositorio de GitHub. Para usar la misma configuración en otra tableta, expórtala en JSON e impórtala allí.
+        </div>
+        <h3>Configuración</h3>
+        <div class="row wrap">
+          <button class="btn btn-small btn-primary" id="dataSave" type="button">Guardar configuración</button>
+          <button class="btn btn-small" id="dataExport" type="button">Exportar JSON</button>
+          <label class="btn btn-small file-btn">Importar JSON<input type="file" id="dataImport" accept=".json,application/json"></label>
+        </div>
+        <label class="switch"><input type="checkbox" id="exportStats"><span class="switch-ui"></span><span>Incluir estadísticas al exportar</span></label>
+
+        <h3>PIN de administración</h3>
+        <div class="row">
+          <label class="field grow"><span>Nuevo PIN (4 a 8 dígitos)</span><input type="password" id="newPin" inputmode="numeric" pattern="\d{4,8}" maxlength="8" autocomplete="new-password"></label>
+          <button class="btn btn-small" id="savePin" type="button">Cambiar PIN</button>
+        </div>
+        <p class="muted small">El PIN evita cambios accidentales del público; no es una medida de seguridad fuerte.</p>
+
+        <h3>Reinicio</h3>
+        <div class="row wrap">
+          <button class="btn btn-small" id="resetWheel" type="button">Reiniciar ruleta</button>
+          <button class="btn btn-small btn-danger" id="dataReset" type="button">Restaurar configuración predeterminada</button>
+        </div>
+        <p class="muted small">«Reiniciar ruleta» cierra ventanas y deja la ruleta en su posición inicial. «Restaurar» vuelve a los premios y colores originales (las imágenes cargadas se conservan en la biblioteca).</p>
+        <p class="muted small">Versión <span id="appVersion"></span></p>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Selector de imágenes -->
+  <div class="modal" id="picker" hidden role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="modal-card picker-card">
+      <header class="modal-head">
+        <h2 id="pickerTitle">Elegir imagen</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="i"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="row wrap">
+        <label class="btn btn-small btn-primary file-btn"><svg class="i"><use href="#i-plus"/></svg> Subir desde el dispositivo<input type="file" id="pickerUpload" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <button class="btn btn-small btn-ghost" type="button" id="pickerNone">Sin imagen</button>
+      </div>
+      <h3>Cargadas en este dispositivo</h3>
+      <div class="picker-grid" id="pickerUploaded"></div>
+      <h3>Incluidas en el proyecto</h3>
+      <div class="picker-grid" id="pickerBuiltin"></div>
+      <details class="picker-path">
+        <summary>Usar un archivo del repositorio (ruta)</summary>
+        <p class="muted small">Si subes imágenes a la carpeta <code>assets/</code> del repositorio, funcionan en cualquier dispositivo que abra la página publicada.</p>
+        <div class="row">
+          <input type="text" id="pickerPath" placeholder="assets/products/mi-producto.png">
+          <button class="btn btn-small" type="button" id="pickerPathUse">Usar</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Confirmación -->
+  <div class="modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
+    <div class="modal-card confirm-card">
+      <p id="confirmText"></p>
+      <div class="row end">
+        <button class="btn btn-small btn-ghost" type="button" id="confirmNo">Cancelar</button>
+        <button class="btn btn-small btn-danger" type="button" id="confirmYes">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Esta experiencia necesita JavaScript activado.</p></noscript>
+
+  <script src="js/defaults.js?v=1.0.0"></script>
+  <script src="js/storage.js?v=1.0.0"></script>
+  <script src="js/wheel.js?v=1.0.0"></script>
+  <script src="js/animation.js?v=1.0.0"></script>
+  <script src="js/admin.js?v=1.0.0"></script>
+  <script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

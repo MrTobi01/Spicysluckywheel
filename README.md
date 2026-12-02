@@ -161,7 +161,7 @@ Los personajes de `assets/characters/` son los **oficiales de Spicy's**. Las ilu
 - **Exactitud del resultado:** primero se elige el premio con un sorteo ponderado (`crypto.getRandomValues`). Después se calcula la rotación final exacta para que ese segmento quede bajo el puntero, en una posición aleatoria lejos de los bordes. Al terminar, el premio mostrado se **lee de la geometría final**, de modo que la pantalla nunca muestra un premio distinto del que señala el puntero.
 - **Rendimiento:** la cara de la ruleta se dibuja una sola vez en un canvas de caché y en cada cuadro solo se rota. Las imágenes de la lluvia se convierten antes en sprites pequeños, la densidad de píxeles se limita y el bucle de la ruleta se pausa mientras se ve la bienvenida.
 - **SVG seguro:** a los SVG cargados se les eliminan `<script>`, `foreignObject`, atributos `on*`, enlaces externos y `@import` antes de guardarlos.
-- **Caché:** los archivos CSS y JS llevan `?v=1.2.0`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
+- **Caché:** los archivos CSS y JS llevan `?v=1.2.1`. Si modificas el código y lo publicas, cambia ese número en `index.html` para que las tabletas descarguen la versión nueva.
 
 ### Pruebas desde la consola del navegador
 

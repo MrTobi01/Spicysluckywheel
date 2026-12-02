@@ -9,14 +9,14 @@
   'use strict';
   const SW = (window.SW = window.SW || {});
 
-  SW.VERSION = '1.2.0';
+  SW.VERSION = '1.2.1';
 
   /**
    * Revisión de la configuración predeterminada. Al subirla, los dispositivos con una
    * configuración guardada de una revisión anterior adoptan la nueva predeterminada
    * (las estadísticas se conservan).
    */
-  SW.PRESET_REV = 2;
+  SW.PRESET_REV = 3;
 
   /** Tipografías disponibles (cargadas desde Google Fonts en index.html). */
   SW.FONTS = {
@@ -74,7 +74,7 @@
       "showCharacters": true,
       "characters": {
         "gummi": "asset:assets/brand/gummi-sentada.webp",
-        "chilli": "asset:assets/brand/spark.webp",
+        "chilli": "asset:assets/characters/chilli.png",
         "sour": "asset:assets/brand/sour.webp",
         "spark": "asset:assets/characters/spark.png"
       }
